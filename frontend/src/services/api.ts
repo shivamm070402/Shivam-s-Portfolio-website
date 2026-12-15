@@ -6,6 +6,7 @@ export interface ApiProject {
   category: string
   technologies: string
   featured: boolean
+  repository_url?: string | null
   created_at: string
 }
 

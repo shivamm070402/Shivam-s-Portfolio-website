@@ -12,6 +12,7 @@ SHIVAM OS is an interactive Windows 11-inspired portfolio and desktop experience
 - Draggable, minimizable, maximizable and closable application windows
 - Responsive mobile application-launcher layout
 - Initial My PC, Project Stream, Resume, Terminal, Browser, Skills, Research and Contact applications
+- Resume PDF and direct links to Shivam Mohite's public GitHub repositories
 
 ## Run locally
 

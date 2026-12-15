@@ -9,6 +9,7 @@ class ProjectCreate(BaseModel):
     category: str
     technologies: str
     featured: bool = False
+    repository_url: str | None = None
 
 
 class ProjectRead(ProjectCreate):

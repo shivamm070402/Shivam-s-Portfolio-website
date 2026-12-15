@@ -21,6 +21,7 @@ class Project(Base):
     summary: Mapped[str] = mapped_column(Text)
     category: Mapped[str] = mapped_column(String(80), index=True)
     technologies: Mapped[str] = mapped_column(String(500))
+    repository_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     featured: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 

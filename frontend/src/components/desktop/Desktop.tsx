@@ -47,6 +47,31 @@ function AppIcon({ id }: { id: AppId }) {
   return <Icon size={20} strokeWidth={1.8} />
 }
 
+const githubProjects = [
+  ['Amazon Web Scrapping Analysis', 'Python', 'Amazon-Web-Scrapping-Analysis'],
+  ['Automated Job Listing Scraper & Skills Analyzer', 'Python · APIs · Streamlit', 'Automated-Job-Listing-Scraper-Skills-Analyzer-'],
+  ['Customer Analytics & RFM Segmentation Dashboard', 'Python · Power BI', 'Customer-Analytics-RFM-Segmentation-Dashboard'],
+  ['FNP Sales Analysis', 'Data Analytics', 'FNP-Sales-Analysis'],
+  ['Sales Performance Analysis', 'Python · Jupyter', 'Sales-Performance-Analysis'],
+  ['Churn Data Analysis', 'Python · Jupyter', 'Churn-Data-Analysis'],
+  ['Student Performance vs Habits', 'Python · Jupyter', 'Student-Performance-vs-Habits'],
+  ['Smart Weather Forecasting Station', 'JavaScript', 'Smart-Weather-Forecasting-Station'],
+  ['Ecommerce Growth Analytics', 'Analytics', 'Ecommerce-Growth-Analytics'],
+  ['FoodieReels', 'Web Application', 'FoodieReels'],
+  ['Fieldwise Plant Health Dashboard', 'JavaScript', 'fieldwise-plant-health-dashboard'],
+  ['AI Diagnostic Agent for Bone Fracture', 'JavaScript · AI', 'AI-Diagnostic-Agent-for-Bone-Fracture'],
+  ['Devblog', 'Python', 'Devblog'],
+  ['ToDo API', 'API Development', 'ToDo-API'],
+  ['Python Projects', 'Python', 'python-'],
+  ['Portfolio Website', 'HTML · CSS', 'Portfolio-website'],
+  ['Vastu Compass App', 'TypeScript', '-Vastu-Compass-App'],
+  ['OverTheWire Wargames Writeups', 'Cybersecurity', 'OvertheWire-Wargames-Writeups'],
+  ['ERP', 'Software Engineering', 'ERP-'],
+  ['PC to PC Communication', 'Networking', 'PC-to-PC-Communication-Using-Cisco-Packet-Tracer'],
+  ['HOVER', 'HTML', 'HOVER'],
+  ['SHIVAM OS', 'React · TypeScript · FastAPI', 'Shivam-s-Portfolio-website'],
+] as const
+
 function ContactContent() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
@@ -128,14 +153,23 @@ function AppContent({ id }: { id: AppId }) {
     const project = projectsQuery.data?.[0]
     return (
       <div className="stream-app">
-        <header><b>SHIVAM<span>STREAM</span></b><nav><button type="button">Home</button><button type="button">Projects</button><button type="button">Research</button></nav></header>
+        <header><b>SHIVAM<span>STREAM</span></b><nav><button type="button">Home</button><button type="button">Projects</button><a href="https://github.com/shivamm070402" target="_blank" rel="noreferrer">GitHub</a></nav></header>
         <section className="stream-hero">
           <div>
             <span className="eyebrow">{projectsQuery.isLoading ? 'LOADING PROJECTS' : 'FEATURED PROJECT'}</span>
             <h1>{project?.title ?? 'Secure API Platform'}</h1>
             <p>{project?.summary ?? 'REST architecture, PostgreSQL, JWT security and a production-ready developer workflow.'}</p>
-            {project && <button type="button" onClick={() => window.alert(`${project.title}\n\n${project.technologies}`)}>View details</button>}
+            {project && <a className="stream-link" href={project.repository_url ?? 'https://github.com/shivamm070402'} target="_blank" rel="noreferrer">View on GitHub</a>}
           </div>
+        </section>
+        <section className="project-library">
+          {githubProjects.map(([title, stack, repo]) => (
+            <article key={repo}>
+              <span>{stack}</span>
+              <h2>{title}</h2>
+              <a href={`https://github.com/shivamm070402/${repo}`} target="_blank" rel="noreferrer">Open repository</a>
+            </article>
+          ))}
         </section>
       </div>
     )
@@ -143,27 +177,32 @@ function AppContent({ id }: { id: AppId }) {
   if (id === 'resume') {
     return (
       <div className="resume-app">
-        <aside><b>Document</b><span>Professional resume</span><span>Experience</span><span>Education</span></aside>
-        <article>
-          <h1>Shivam Mohite</h1><p>Full-Stack Developer • Backend Engineer • Security Learner</p>
-          <h2>Profile</h2><p>Building practical, secure and maintainable software across Python, JavaScript and modern web stacks.</p>
-          <h2>Core stack</h2><p>React, TypeScript, FastAPI, Python, PostgreSQL, REST APIs and Docker.</p>
-        </article>
+        <aside>
+          <b>Document</b>
+          <span>Professional resume</span>
+          <a href="/Shivam-Mohite-Resume.pdf" target="_blank" rel="noreferrer">Open PDF</a>
+          <a href="/Shivam-Mohite-Resume.pdf" download>Download PDF</a>
+        </aside>
+        <iframe
+          className="resume-preview"
+          src="/Shivam-Mohite-Resume.pdf"
+          title="Shivam Mohite Resume"
+        />
       </div>
     )
   }
   if (id === 'browser') {
     return (
       <div className="browser-app">
-        <div className="browser-bar"><span>‹</span><span>›</span><input aria-label="Address" defaultValue="https://shivam-os.local" /><Search size={14} /></div>
-        <div className="browser-page"><h1>Shivam OS</h1><p>Welcome to Shivam Mohite's interactive portfolio.</p></div>
+        <div className="browser-bar"><span>‹</span><span>›</span><input aria-label="Address" defaultValue="https://github.com/shivamm070402" /><Search size={14} /></div>
+        <div className="browser-page"><h1>GitHub</h1><p>Explore all of Shivam Mohite's public repositories.</p><a href="https://github.com/shivamm070402" target="_blank" rel="noreferrer">Open GitHub profile</a></div>
       </div>
     )
   }
   if (id === 'skills') {
     return (
       <div className="skills-app">
-        {['Backend Development', 'Full-Stack Engineering', 'API Security', 'Database Engineering', 'Web VAPT', 'Research & Writing'].map((skill) =>
+        {['Python · Pandas · NumPy', 'Data Cleaning & EDA', 'Power BI · Tableau', 'Web Scraping · Selenium', 'Machine Learning', 'React · React Native', 'FastAPI · REST APIs', 'SQL · SQLite · PostgreSQL', 'TensorFlow · Keras · PyTorch', 'Git · GitHub'].map((skill) =>
           <div key={skill}><b>{skill}</b><span><i /></span></div>)}
       </div>
     )

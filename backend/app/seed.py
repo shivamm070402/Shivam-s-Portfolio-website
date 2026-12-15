@@ -8,9 +8,11 @@ def seed_database() -> None:
         if db.query(Project).first():
             return
         db.add_all([
-            Project(slug="secure-api-platform", title="Secure API Platform", summary="Production-oriented REST API with authentication, validation and database migrations.", category="Backend", technologies="FastAPI, PostgreSQL, JWT", featured=True),
-            Project(slug="shivam-os", title="SHIVAM OS", summary="A Windows 11-inspired interactive portfolio desktop.", category="Full-Stack", technologies="React, TypeScript, FastAPI", featured=True),
-            Project(slug="api-security-lab", title="API Security Lab", summary="Hands-on lab for identifying authorization and injection weaknesses.", category="Cybersecurity", technologies="OWASP API, Python", featured=False),
+            Project(slug="amazon-web-scrapping-analysis", title="Amazon Web Scrapping Analysis", summary="Amazon product scraping and analytics project.", category="Data Analytics", technologies="Python, Pandas, Streamlit", featured=True, repository_url="https://github.com/shivamm070402/Amazon-Web-Scrapping-Analysis"),
+            Project(slug="job-listing-analyzer", title="Automated Job Listing Scraper & Skills Analyzer", summary="Job listing collection, deduplication, skill analysis and dashboard reporting.", category="Web Scraping", technologies="Python, Arbeitnow API, Pandas, SQLite, Streamlit", featured=True, repository_url="https://github.com/shivamm070402/Automated-Job-Listing-Scraper-Skills-Analyzer-"),
+            Project(slug="rfm-segmentation", title="Customer Analytics & RFM Segmentation", summary="Customer segmentation and churn analysis using RFM metrics.", category="Data Analytics", technologies="Python, Pandas, Power BI", featured=True, repository_url="https://github.com/shivamm070402/Customer-Analytics-RFM-Segmentation-Dashboard"),
+            Project(slug="shivam-os", title="SHIVAM OS", summary="A Windows 11-inspired interactive portfolio desktop.", category="Full-Stack", technologies="React, TypeScript, FastAPI", featured=True, repository_url="https://github.com/shivamm070402/Shivam-s-Portfolio-website"),
+            Project(slug="overthewire-writeups", title="OverTheWire Wargames Writeups", summary="Linux, networking, permissions and cryptography CTF writeups.", category="Cybersecurity", technologies="Linux, CTF, Networking", featured=False, repository_url="https://github.com/shivamm070402/OvertheWire-Wargames-Writeups"),
         ])
         db.add_all([
             Publication(slug="api-security-field-notes", title="API Security Field Notes", summary="A practical collection of API security testing observations.", category="Cybersecurity", featured=True),
