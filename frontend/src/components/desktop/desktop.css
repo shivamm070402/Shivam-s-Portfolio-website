@@ -170,6 +170,7 @@
 .drive-grid span { color:#718096;font-size:12px; }
 
 .terminal-app { height:100%;background:#0b0f14;color:#d8e1ed;padding:18px;font-family:Consolas,monospace;font-size:13px;line-height:1.7; }
+.terminal-output { height:calc(100% - 30px);overflow-y:auto;padding-bottom:8px; }.terminal-command { color:#84a9ff; }.terminal-input { display:flex;align-items:center;height:30px;gap:6px; }.terminal-input label { color:#84a9ff;white-space:nowrap; }.terminal-input input { flex:1;border:0;outline:0;background:transparent;color:#d8e1ed;font-family:Consolas,monospace;caret-color:#d8e1ed; }
 .terminal-app p { margin:0; }.terminal-app p span { color:#84a9ff; }.terminal-success { color:#67d391; }.terminal-cursor { display:inline-block;width:8px;height:15px;background:#d8e1ed;vertical-align:-2px;animation:blink 1s step-end infinite; }
 @keyframes blink { 50% { opacity:0; } }
 

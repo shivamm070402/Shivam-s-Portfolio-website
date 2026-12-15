@@ -116,7 +116,111 @@ function ContactContent() {
   )
 }
 
-function AppContent({ id }: { id: AppId }) {
+function TerminalContent({ onOpenApp }: { onOpenApp: (id: AppId) => void }) {
+  const [command, setCommand] = useState('')
+  const [history, setHistory] = useState([
+    'Welcome to SHIVAM OS Terminal',
+    'Type "help" to see all available commands.',
+  ])
+
+  function runCommand(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const input = command.trim()
+    if (!input) return
+
+    const value = input.toLowerCase()
+    let response: string[] = []
+
+    if (value === 'clear') {
+      setHistory([])
+      setCommand('')
+      return
+    }
+    if (value === 'help') {
+      response = [
+        'Available commands:',
+        '  help                 - Show this command guide',
+        '  whoami               - Display Shivam Mohite',
+        '  about                - Show portfolio summary',
+        '  ls                   - List portfolio applications',
+        '  open projects        - Open Project Stream',
+        '  open resume          - Open the resume',
+        '  open skills          - Open Skills & Expertise',
+        '  open research        - Open Research & Publications',
+        '  open contact         - Open Contact',
+        '  open terminal        - Confirm terminal status',
+        '  open github          - Open GitHub profile',
+        '  github               - Open GitHub profile',
+        '  pwd                  - Print current portfolio location',
+        '  date                 - Show the current date',
+        '  clear                - Clear terminal history',
+      ]
+    } else if (value === 'whoami') {
+      response = ['Shivam Mohite']
+    } else if (value === 'about') {
+      response = ['Web Scraping | Data Extraction', 'Python, Pandas, Power BI, React, React Native and machine learning.']
+    } else if (value === 'ls') {
+      response = ['Projects  Resume  Skills  Research  Terminal  Browser  Contact  MyPC']
+    } else if (value === 'pwd') {
+      response = ['C:\\Users\\Shivam\\SHIVAM-OS']
+    } else if (value === 'date') {
+      response = [new Date().toLocaleString()]
+    } else if (value === 'github') {
+      window.open('https://github.com/shivamm070402', '_blank', 'noopener,noreferrer')
+      response = ['Opening GitHub profile: github.com/shivamm070402']
+    } else if (value.startsWith('open ')) {
+      const target = value.slice(5).trim()
+      const targets: Partial<Record<string, AppId>> = {
+        'projects': 'projects',
+        'project': 'projects',
+        'resume': 'resume',
+        'skills': 'skills',
+        'research': 'research',
+        'contact': 'contact',
+        'terminal': 'terminal',
+        'mypc': 'my-pc',
+        'browser': 'browser',
+      }
+      if (target === 'github') {
+        window.open('https://github.com/shivamm070402', '_blank', 'noopener,noreferrer')
+        response = ['Opening GitHub profile']
+      } else if (targets[target]) {
+        onOpenApp(targets[target])
+        response = [`Opening ${target}...`]
+      } else {
+        response = [`Unknown app: ${target}`, 'Type "help" to list available commands.']
+      }
+    } else {
+      response = [`Command not found: ${input}`, 'Type "help" to see available commands.']
+    }
+
+    setHistory((current) => [...current, `PS C:\\Users\\Shivam> ${input}`, ...response])
+    setCommand('')
+  }
+
+  return (
+    <div className="terminal-app">
+      <div className="terminal-output" aria-live="polite">
+        {history.map((line, index) => (
+          <div className={line.startsWith('PS C:\\') ? 'terminal-command' : ''} key={`${line}-${index}`}>{line}</div>
+        ))}
+      </div>
+      <form className="terminal-input" onSubmit={runCommand}>
+        <label htmlFor="terminal-command">PS C:\Users\Shivam&gt;</label>
+        <input
+          id="terminal-command"
+          autoFocus
+          value={command}
+          onChange={(event) => setCommand(event.target.value)}
+          autoComplete="off"
+          aria-label="Terminal command"
+        />
+      </form>
+    </div>
+  )
+}
+
+function AppContent({ id, onOpenApp }: { id: AppId; onOpenApp: (id: AppId) => void }) {
   const projectsQuery = useQuery({
     queryKey: ['projects'],
     queryFn: () => getProjects(false),
@@ -139,15 +243,7 @@ function AppContent({ id }: { id: AppId }) {
     )
   }
   if (id === 'terminal') {
-    return (
-      <div className="terminal-app">
-        <p><span>PS C:\Users\Shivam&gt;</span> whoami</p>
-        <p>shivam-mohite</p>
-        <p><span>PS C:\Users\Shivam&gt;</span> portfolio --status</p>
-        <p className="terminal-success">SHIVAM OS: desktop environment ready</p>
-        <p><span>PS C:\Users\Shivam&gt;</span> <span className="terminal-cursor" /></p>
-      </div>
-    )
+    return <TerminalContent onOpenApp={onOpenApp} />
   }
   if (id === 'projects') {
     const project = projectsQuery.data?.[0]
@@ -311,7 +407,7 @@ export function Desktop() {
           onClose={() => closeWindow(item.id)}
           onMove={(x, y) => updateWindow(item.id, { x, y })}
         >
-          <AppContent id={item.id} />
+          <AppContent id={item.id} onOpenApp={openApp} />
         </AppWindow>
       ))}
 
